@@ -1,0 +1,6 @@
+name: Examen3
+values:
+  - key: base_url
+    value: ''
+  - key: api_key
+    value: ''

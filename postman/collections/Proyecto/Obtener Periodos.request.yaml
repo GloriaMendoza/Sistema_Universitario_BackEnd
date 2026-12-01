@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/periodos
+method: GET
+headers:
+  x-api-key: baleadas_2026
+order: 2000

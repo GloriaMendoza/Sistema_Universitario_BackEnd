@@ -1,0 +1,8 @@
+$kind: http-request
+name: Obtener Centros
+description: ""
+url: http://localhost:3000/api/Centros
+method: GET
+headers:
+  x-api-key: baleadas_2026
+order: 1000
