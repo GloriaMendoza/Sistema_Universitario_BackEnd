@@ -1,8 +1,0 @@
-$kind: collection
-auth:
-  - id: a13f401f-d401-4c75-ba02-5da5b2e5a7c2
-    type: apikey
-    name: API Key
-    credentials:
-      key: x-api-key
-      value: "{{api_key}}"

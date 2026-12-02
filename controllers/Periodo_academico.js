@@ -7,7 +7,7 @@ const obtenerPeriodos = async (req, res) => {
         const periodos = await periodo_academico_Service.obtenerPeriodos();
 
         res.status(200).json({
-            success: true,
+            success: true, 
             total: periodos.length,
             data: periodos
         });
