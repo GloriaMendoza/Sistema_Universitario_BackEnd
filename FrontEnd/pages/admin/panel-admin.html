@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Portal Administrativo UNAH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+  <div class="d-flex min-vh-100">
+    <div id="sidebarContainer"></div>
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <div id="topbarContainer"></div>
+      <main class="container-fluid p-4 p-lg-5" style="max-width: 1320px;">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <p class="text-uppercase text-body-secondary fw-semibold mb-1" style="font-size: 0.75rem; letter-spacing: 0.04em;" id="fechaHoy"></p>
+            <h1 class="h2 fw-bold text-body mb-1">Gestión académica</h1>
+            <p class="text-body-secondary small mb-0" id="subtituloPanel">Resumen del período activo.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="./estudiantes.html" class="btn btn-outline-success rounded-3 px-3 py-2 small fw-semibold"><i class="bi bi-person-plus me-1"></i> Nuevo estudiante</a>
+            <a href="./secciones.html" class="btn btn-success rounded-3 px-3 py-2 small fw-semibold"><i class="bi bi-plus-lg me-1"></i> Nueva sección</a>
+          </div>
+        </div>
+
+        <div id="alertaPagina" class="alert d-none" role="alert"></div>
+
+        <div class="row g-3 mb-4" id="kpis"></div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="card border rounded-4 p-4 bg-body shadow-sm h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold text-body mb-0">Asignaturas con mayor demanda</h2>
+                <a href="./reportes.html" class="text-success text-decoration-none small fw-semibold">Ver reportes <i class="bi bi-arrow-right ms-1"></i></a>
+              </div>
+              <div id="listaDemanda"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card border rounded-4 p-4 bg-body shadow-sm h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold text-body mb-0">Períodos académicos</h2>
+                <a href="./periodos.html" class="text-success text-decoration-none small fw-semibold">Gestionar <i class="bi bi-arrow-right ms-1"></i></a>
+              </div>
+              <div id="listaPeriodos"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js?v=3"></script>
+  <script src="../../js/utils/api.js?v=3"></script>
+  <script src="../../js/utils/navbar.js?v=3"></script>
+  <script src="../../js/pages/admin/panel-admin.js?v=3"></script>
+</body>
+</html>
