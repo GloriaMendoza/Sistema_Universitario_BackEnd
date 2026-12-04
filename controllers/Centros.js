@@ -1,9 +1,10 @@
 const centroService = require('../services/Centros');
+const { responderError } = require('../utils/errores');
 
 const obtenerCentros = async (req, res) => {
 
     try {
- 
+
         const centros = await centroService.obtenerCentros();
 
         res.status(200).json({
@@ -13,13 +14,7 @@ const obtenerCentros = async (req, res) => {
         });
 
     } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: 'Error al obtener los centros',
-            error: error.message
-        });
-
+        responderError(res, error, 'Error al obtener los centros');
     }
 
 };
@@ -37,13 +32,7 @@ const crearCentro = async (req, res) => {
         });
 
     } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: 'Error al crear el centro',
-            error: error.message
-        });
-
+        responderError(res, error, 'Error al crear el centro');
     }
 
 };

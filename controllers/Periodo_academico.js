@@ -1,4 +1,5 @@
 const periodo_academico_Service = require('../services/Periodo_academico');
+const { responderError } = require('../utils/errores');
 
 const obtenerPeriodos = async (req, res) => {
 
@@ -7,22 +8,34 @@ const obtenerPeriodos = async (req, res) => {
         const periodos = await periodo_academico_Service.obtenerPeriodos();
 
         res.status(200).json({
-            success: true, 
+            success: true,
             total: periodos.length,
             data: periodos
         });
 
     } catch (error) {
-
-        res.status(500).json({
-            success: false, 
-            message: 'Error al obtener los periodos',
-            error: error.message
-        });
-
+        responderError(res, error, 'Error al obtener los periodos');
     }
 
 };
+
+const obtenerPeriodoActivo = async (req, res) => {
+
+    try {
+
+        const periodo = await periodo_academico_Service.obtenerPeriodoActivo();
+
+        res.status(200).json({
+            success: true,
+            data: periodo
+        });
+
+    } catch (error) {
+        responderError(res, error, 'Error al obtener el periodo activo');
+    }
+
+};
+
 const crearPeriodo = async (req, res) => {
 
     try {
@@ -36,18 +49,51 @@ const crearPeriodo = async (req, res) => {
         });
 
     } catch (error) {
+        responderError(res, error, 'Error al crear el periodo');
+    }
 
-        res.status(500).json({
-            success: false,
-            message: 'Error al crear el periodo',
-            error: error.message
+};
+
+const actualizarPeriodo = async (req, res) => {
+
+    try {
+
+        const periodo = await periodo_academico_Service.actualizarPeriodo(req.params.id, req.body);
+
+        res.status(200).json({
+            success: true,
+            message: 'Periodo actualizado correctamente',
+            data: periodo
         });
 
+    } catch (error) {
+        responderError(res, error, 'Error al actualizar el periodo');
+    }
+
+};
+
+const cambiarEstadoPeriodo = async (req, res) => {
+
+    try {
+
+        const periodo = await periodo_academico_Service.cambiarEstadoPeriodo(req.params.id, req.body.estado);
+
+        res.status(200).json({
+            success: true,
+            message: 'Estado del periodo actualizado correctamente',
+            data: periodo
+        });
+
+    } catch (error) {
+        responderError(res, error, 'Error al cambiar el estado del periodo');
     }
 
 };
 
 module.exports = {
     obtenerPeriodos,
-    crearPeriodo
+    obtenerPeriodoActivo,
+    crearPeriodo,
+    actualizarPeriodo,
+    cambiarEstadoPeriodo
 };
