@@ -1,8 +1,0 @@
-# Use this workspace to collaborate
-workspace:
-  id: 4f8e1edc-9b95-46ce-bbaa-99f247e4eba6
-
-localResources:
-  environments:
-    - ../environments/Examen3.environment.yaml
-    - ../environments/local.environment.yaml
